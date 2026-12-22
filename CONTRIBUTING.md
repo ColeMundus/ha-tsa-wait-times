@@ -33,3 +33,10 @@ No workflow automatically creates a release.
 
 Report reproducible failures with Core version and sanitized logs. Do not include
 personal travel plans; follow SECURITY.md for security reports.
+
+## Package installation for compatibility tests
+
+Use an external uv 0.13.4 or newer for the initial locked sync. The minimum
+Core test environment installs uv 0.12.23 as a transitive dependency. Keep
+it offline because its bundled CA list is affected by GHSA-hq85-5cpj-mr62.
+After syncing, prefix local test commands with `UV_OFFLINE=true` to match CI.
