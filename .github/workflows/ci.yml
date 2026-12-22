@@ -61,11 +61,15 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: "0.13.8"
           python-version: '3.14.7'
           enable-cache: true
           cache-dependency-glob: uv.lock
           cache-suffix: draft-lint
       - run: uv sync --locked
+      # Core 2026.10.0 installs a second uv with an outdated CA bundle.
+      - name: Keep uv offline after the locked install
+        run: echo "UV_OFFLINE=true" >> "$GITHUB_ENV"
       - name: Run lint, formatting and available type checks
         shell: bash
         run: |
@@ -87,9 +91,13 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: "0.13.8"
           python-version: '3.14.7'
           enable-cache: true
       - run: uv sync --locked
+      # Core 2026.10.0 installs a second uv with an outdated CA bundle.
+      - name: Keep uv offline after the locked install
+        run: echo "UV_OFFLINE=true" >> "$GITHUB_ENV"
       - name: Run lint, formatting and available type checks
         shell: bash
         run: |
