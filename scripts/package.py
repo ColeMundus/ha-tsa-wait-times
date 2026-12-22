@@ -52,7 +52,7 @@ def build(root: Path, output: Path) -> Path:
             json.loads(raw)
         elif source.suffix == ".png":
             try:
-                with Image.open(BytesIO(raw)) as image:
+                with Image.open(BytesIO(raw), formats=("PNG",)) as image:
                     if image.format != "PNG" or image.size != (256, 256):
                         raise ValueError("Brand icon must be a 256x256 PNG")
                     image.verify()

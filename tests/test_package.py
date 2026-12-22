@@ -33,7 +33,7 @@ def test_package(tree, tmp_path):
         assert len(bundle.namelist()) == len(REQUIRED) + 1
         assert "LICENSE" in bundle.namelist()
         icon_path = "custom_components/tsa_wait_times/brand/icon.png"
-        with Image.open(BytesIO(bundle.read(icon_path))) as icon:
+        with Image.open(BytesIO(bundle.read(icon_path)), formats=("PNG",)) as icon:
             assert icon.format == "PNG"
             assert icon.size == (256, 256)
             icon.verify()
