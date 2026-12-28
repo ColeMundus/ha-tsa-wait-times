@@ -29,7 +29,9 @@ Before a release: review changes independently, run all checks, resolve branding
 rights, validate HACS without exclusions, and test an authorized fresh installation
 and upgrade separately. Match manifest/project version and tag. Public visibility,
 release publication and production installation each require explicit authorization.
-No workflow automatically creates a release.
+No workflow automatically creates a release. Attach `dist/hacs.zip` from
+`python3 scripts/build_hacs.py` alongside the manual ZIP. The release workflow
+adds it if missing. HACS extracts this ZIP directly into the component folder.
 
 Report reproducible failures with Core version and sanitized logs. Do not include
 personal travel plans; follow SECURITY.md for security reports.
